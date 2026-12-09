@@ -1,0 +1,135 @@
+[
+  {
+    "cueType": "Subjective style",
+    "examples": [
+      "modern",
+      "clean",
+      "sleek",
+      "professional",
+      "nice",
+      "premium",
+      "beautiful",
+      "user-friendly",
+      "fresh",
+      "stylish",
+      "eye-catching"
+    ],
+    "why": "Taste differs between people",
+    "clarify": "Can you share 2-3 examples you like and one you dislike?"
+  },
+  {
+    "cueType": "Relative time",
+    "examples": [
+      "ASAP",
+      "quickly",
+      "soon",
+      "urgent",
+      "fast turnaround",
+      "in a few days",
+      "end of the month",
+      "next week",
+      "shortly"
+    ],
+    "why": "No date or duration",
+    "clarify": "What exact date do you need this by, and is it fixed?"
+  },
+  {
+    "cueType": "Simplicity / size",
+    "examples": [
+      "simple",
+      "basic",
+      "small",
+      "lightweight",
+      "minimal",
+      "a few pages",
+      "some features",
+      "quick site"
+    ],
+    "why": "Scope is open",
+    "clarify": "How many pages/screens, and which ones?"
+  },
+  {
+    "cueType": "Quantifiers without numbers",
+    "examples": [
+      "some",
+      "several",
+      "many",
+      "a bunch",
+      "lots",
+      "a couple",
+      "multiple",
+      "various"
+    ],
+    "why": "No count",
+    "clarify": "Please give the exact number or list."
+  },
+  {
+    "cueType": "Under-specified verbs",
+    "examples": [
+      "set up",
+      "handle",
+      "manage",
+      "support",
+      "integrate",
+      "optimise",
+      "optimize",
+      "make it work",
+      "fix up"
+    ],
+    "why": "Unclear what is delivered",
+    "clarify": "What should be finished and working at hand-over?"
+  },
+  {
+    "cueType": "Pronouns / references",
+    "examples": [
+      "the usual",
+      "like before",
+      "same as",
+      "that one",
+      "those things"
+    ],
+    "why": "Referent unknown",
+    "clarify": "Can you share the link or file you mean?"
+  },
+  {
+    "cueType": "Domain-specific terms",
+    "examples": [
+      "SEO",
+      "e-commerce",
+      "ecommerce",
+      "CMS",
+      "responsive",
+      "secure",
+      "scalable"
+    ],
+    "why": "Different depth of meaning",
+    "clarify": "What does this term include for you?"
+  },
+  {
+    "cueType": "Soft commitment",
+    "examples": [
+      "maybe",
+      "if possible",
+      "might",
+      "probably",
+      "we'll see",
+      "hopefully",
+      "ideally"
+    ],
+    "why": "Not a firm requirement",
+    "clarify": "Is this required, or optional?"
+  },
+  {
+    "cueType": "Hedged cost",
+    "examples": [
+      "cheap",
+      "affordable",
+      "reasonable",
+      "low budget",
+      "not too expensive",
+      "budget-friendly"
+    ],
+    "why": "No number",
+    "clarify": "What is your budget range?"
+  }
+]

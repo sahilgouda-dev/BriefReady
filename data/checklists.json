@@ -1,0 +1,172 @@
+[
+  {
+    "id": "deliverable_type",
+    "slot": "Deliverable type and exact outputs",
+    "category": "deliverable",
+    "appliesTo": ["all"],
+    "priority": "P1",
+    "question": "What exactly should be delivered at the end?",
+    "why": "Without knowing the exact deliverable, I cannot scope or price the work.",
+    "keywords": ["website", "app", "mobile app", "web app", "logo", "brand", "design", "article", "blog", "copy", "campaign", "landing page", "dashboard"]
+  },
+  {
+    "id": "scope_size",
+    "slot": "Scope size (pages, screens, items, word count)",
+    "category": "deliverable",
+    "appliesTo": ["all"],
+    "priority": "P1",
+    "question": "How many pages, screens, or pieces are needed, and which ones?",
+    "why": "Scope size directly determines effort, timeline, and cost.",
+    "keywords": ["page", "pages", "screen", "screens", "word", "words", "section", "sections", "concept", "concepts", "post", "posts"]
+  },
+  {
+    "id": "deadline",
+    "slot": "Deadline or milestones",
+    "category": "date",
+    "appliesTo": ["all"],
+    "priority": "P1",
+    "question": "What is the deadline, and is it fixed or flexible?",
+    "why": "Without a deadline I cannot schedule or commit to delivery dates.",
+    "keywords": ["by ", "deadline", "launch", "before ", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "january", "february", "weeks", "days", "asap", "quickly", "soon"]
+  },
+  {
+    "id": "definition_of_done",
+    "slot": "Definition of done / acceptance",
+    "category": "acceptance",
+    "appliesTo": ["all"],
+    "priority": "P1",
+    "question": "How will we both agree the work is complete?",
+    "why": "Clear acceptance criteria prevent unpaid rework at hand-over.",
+    "keywords": ["acceptance", "complete", "done", "sign-off", "sign off", "criteria", "live", "deployed", "approved"]
+  },
+  {
+    "id": "budget",
+    "slot": "Budget or range",
+    "category": "budget",
+    "appliesTo": ["all"],
+    "priority": "P1",
+    "question": "What budget range should I plan for?",
+    "why": "Knowing your budget helps me recommend the right approach and scope.",
+    "keywords": ["budget", "$", "usd", "eur", "gbp", "inr", "₹", "£", "€", "cost", "price", "cheap", "affordable"]
+  },
+  {
+    "id": "key_features",
+    "slot": "Key features and functions",
+    "category": "feature",
+    "appliesTo": ["website", "app"],
+    "priority": "P1",
+    "question": "Which features must it have on day one?",
+    "why": "Core functionality drives the technical architecture and build time.",
+    "keywords": ["feature", "login", "auth", "payment", "stripe", "form", "contact", "booking", "search", "cart", "checkout", "admin", "notification"]
+  },
+  {
+    "id": "content_ownership",
+    "slot": "Content ownership (text, images, logo)",
+    "category": "content",
+    "appliesTo": ["website", "design", "content"],
+    "priority": "P1",
+    "question": "Who will provide the text, images and logo, and by when?",
+    "why": "Waiting on client content is the most common cause of project delays.",
+    "keywords": ["text", "copy", "content", "images", "photos", "logo", "assets", "write", "provide"]
+  },
+  {
+    "id": "design_references",
+    "slot": "Design references and brand assets",
+    "category": "style",
+    "appliesTo": ["website", "app", "design"],
+    "priority": "P2",
+    "question": "Do you have a brand guide, colours, or example sites?",
+    "why": "Visual references align expectations before design work begins.",
+    "keywords": ["brand", "colour", "color", "font", "style", "figma", "reference", "example", "modern", "clean", "sleek"]
+  },
+  {
+    "id": "platform_constraints",
+    "slot": "Platform or technology constraints",
+    "category": "technical",
+    "appliesTo": ["website", "app"],
+    "priority": "P2",
+    "question": "Any required platform (e.g. WordPress), hosting or existing system?",
+    "why": "Platform choices affect what can be built and how it is maintained.",
+    "keywords": ["wordpress", "webflow", "shopify", "react", "next", "ios", "android", "flutter", "aws", "vercel", "hosting", "cms"]
+  },
+  {
+    "id": "domain_hosting",
+    "slot": "Domain, hosting and accounts",
+    "category": "technical",
+    "appliesTo": ["website"],
+    "priority": "P2",
+    "question": "Do you already have a domain and hosting, and who manages them?",
+    "why": "Access to domain and hosting is needed before launch.",
+    "keywords": ["domain", "hosting", "godaddy", "namecheap", "cloudflare", "dns", "server"]
+  },
+  {
+    "id": "devices_browsers",
+    "slot": "Devices and browsers",
+    "category": "constraint",
+    "appliesTo": ["website", "app"],
+    "priority": "P2",
+    "question": "Which devices and browsers must it support?",
+    "why": "Mobile, tablet, and desktop support affects layout and testing effort.",
+    "keywords": ["mobile", "desktop", "tablet", "responsive", "safari", "chrome", "ios", "android", "browser"]
+  },
+  {
+    "id": "revisions_approval",
+    "slot": "Number of revisions and approval process",
+    "category": "process",
+    "appliesTo": ["all"],
+    "priority": "P2",
+    "question": "How many revision rounds are included, and who approves?",
+    "why": "Defining revision rounds prevents endless back-and-forth.",
+    "keywords": ["revision", "revisions", "feedback", "rounds", "review", "approve"]
+  },
+  {
+    "id": "decision_maker",
+    "slot": "Who is the decision maker / point of contact",
+    "category": "responsibility",
+    "appliesTo": ["all"],
+    "priority": "P2",
+    "question": "Who gives final approval, and how do we communicate?",
+    "why": "A single point of contact keeps feedback clear and timely.",
+    "keywords": ["contact", "stakeholder", "decision", "manager", "ceo", "founder", "slack", "email", "whatsapp"]
+  },
+  {
+    "id": "target_audience",
+    "slot": "Target audience and goal",
+    "category": "content",
+    "appliesTo": ["marketing", "website", "content"],
+    "priority": "P2",
+    "question": "Who is this for, and what should it achieve?",
+    "why": "Knowing the audience shapes the messaging, layout, and calls to action.",
+    "keywords": ["audience", "users", "customers", "b2b", "b2c", "goal", "leads", "sales", "conversion"]
+  },
+  {
+    "id": "ongoing_support",
+    "slot": "Ongoing support or maintenance",
+    "category": "process",
+    "appliesTo": ["website", "app"],
+    "priority": "P3",
+    "question": "Do you need support after launch?",
+    "why": "Clarifies whether maintenance is part of the quote or a separate retainer.",
+    "keywords": ["support", "maintenance", "retainer", "ongoing", "updates"]
+  },
+  {
+    "id": "languages_accessibility",
+    "slot": "Languages, accessibility, legal needs",
+    "category": "constraint",
+    "appliesTo": ["website", "app", "content"],
+    "priority": "P3",
+    "question": "Any language, accessibility or legal requirements?",
+    "why": "GDPR, WCAG accessibility, or multi-language support add specific requirements.",
+    "keywords": ["language", "english", "spanish", "french", "accessibility", "wcag", "gdpr", "privacy", "legal", "terms"]
+  },
+  {
+    "id": "file_formats",
+    "slot": "File formats and hand-over",
+    "category": "deliverable",
+    "appliesTo": ["design", "content"],
+    "priority": "P3",
+    "question": "Which file formats do you need at hand-over?",
+    "why": "Ensures you receive editable source files or export formats you can use.",
+    "keywords": ["svg", "png", "pdf", "figma", "ai", "psd", "docx", "markdown", "format", "source file"]
+  }
+]

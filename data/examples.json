@@ -1,0 +1,26 @@
+[
+  {
+    "id": "vague-website",
+    "label": "Vague Website Request",
+    "projectType": "website",
+    "text": "Hi! We need you to build a modern website quickly. It should look clean and professional, work well on mobile, and have some pages for our services and contact. Maybe we can add a blog later if possible. Let us know how fast you can set it up and keep it affordable!"
+  },
+  {
+    "id": "app-request",
+    "label": "Mobile App Request",
+    "projectType": "app",
+    "text": "Hey, we're launching a fitness tracking app for iOS and Android. Users should be able to log workouts, track calories, and view weekly progress charts. We need an MVP by 15 March with a budget of $4,500. Design should be sleek and user-friendly. We'll provide the logo, but need you to handle the backend."
+  },
+  {
+    "id": "logo-design",
+    "label": "Logo & Brand Design",
+    "projectType": "design",
+    "text": "Looking for a fresh, minimalist logo and basic brand colours for our new coffee shop 'Bean & Co'. We want something premium and eye-catching, similar to the usual modern cafe style. Need it by the end of the month. Please send a few concepts and we'll see what works."
+  },
+  {
+    "id": "content-marketing",
+    "label": "Content & SEO",
+    "projectType": "content",
+    "text": "We need 4 blog articles about B2B SaaS security, each around 1,200 words, written in US English. They need to be SEO optimised and ready by 20 April. Our content lead Sarah will review and approve each draft, with up to 2 revision rounds included. Budget is $800 total."
+  }
+]
