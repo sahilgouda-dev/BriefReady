@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>BriefReady 2.0 — Project Clarity Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#111a2d;--panel2:#17233a;--line:#263653;--text:#edf3ff;--muted:#9aabc6;--brand:#8178ff;--brand2:#a49cff;--green:#42d6a4;--yellow:#ffc96b;--red:#ff7d91;--shadow:0 18px 55px #02061166}
+:root.light{--bg:#f3f6fc;--panel:#fff;--panel2:#edf2fa;--line:#dbe3f0;--text:#182238;--muted:#61708a;--brand:#5d55dc;--brand2:#4e47c5;--green:#13865e;--yellow:#986000;--red:#c13b57;--shadow:0 15px 40px #27385818}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#4c48a51c,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 "DM Sans",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}h1,h2,h3,.brand{font-family:"Space Grotesk",sans-serif}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1440px)/2));position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);z-index:10}.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:20px}.brandmark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#8178ff,#4f8dff);display:grid;place-items:center;color:white;font-weight:700}.top-actions{display:flex;gap:9px;align-items:center}.shell{max-width:1440px;margin:auto;padding:25px 24px 70px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px}.sidebar{position:sticky;top:95px;align-self:start}.side-label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;padding:8px 12px}.navbtn{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:11px;text-align:left;margin:3px 0;font-weight:600}.navbtn:hover,.navbtn.active{background:var(--panel2);color:var(--text)}.navbtn.active{box-shadow:inset 3px 0 var(--brand)}.navicon{width:23px;text-align:center;font-size:17px}.sidebar-note{margin-top:28px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:13px;color:var(--muted)}.main{min-width:0}.page{display:none}.page.active{display:block}.eyebrow{color:var(--brand2);font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:700}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:6px 0 23px}.page-head h1{font-size:clamp(28px,4vw,39px);letter-spacing:-.04em;margin:5px 0}.page-head p{color:var(--muted);margin:0;max-width:650px}.btn{border:1px solid transparent;border-radius:10px;padding:10px 15px;background:var(--brand);color:white;font-weight:700;transition:.18s;min-height:42px}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn.secondary{background:var(--panel2);color:var(--text);border-color:var(--line)}.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}.btn.danger{background:#a8324a}.btn.small{padding:7px 10px;min-height:34px;font-size:13px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--panel2);display:grid;place-items:center}.stat-value{font:700 29px "Space Grotesk";margin-top:12px}.stat-foot{color:var(--muted);font-size:12px;margin-top:2px}.two{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr)}.section-title{font:700 18px "Space Grotesk";margin:0 0 14px}.muted{color:var(--muted)}.activity{display:grid;gap:12px}.activity-item{display:flex;gap:12px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--line)}.activity-item:last-child{border:0;padding:0}.dot{width:9px;height:9px;border-radius:50%;background:var(--brand);margin-top:7px;flex:none}.progress{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#4f9dff);border-radius:99px;transition:width .25s}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700;background:var(--panel2);color:var(--muted)}.pill.green{color:var(--green);background:color-mix(in srgb,var(--green) 13%,var(--panel))}.pill.yellow{color:var(--yellow);background:color-mix(in srgb,var(--yellow) 13%,var(--panel))}.pill.red{color:var(--red);background:color-mix(in srgb,var(--red) 13%,var(--panel))}.analyzer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.field-label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px}.field::placeholder{color:var(--muted)}textarea.field{min-height:230px;resize:vertical;line-height:1.6}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.hint{font-size:12px;color:var(--muted);margin-top:9px}.result-list{display:grid;gap:9px}.result-item{border:1px solid var(--line);background:var(--panel2);border-radius:11px;padding:12px}.result-item strong{display:block;font-size:14px}.result-item small{display:block;color:var(--muted);margin-top:4px}.result-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.empty{padding:35px 15px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.tab{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:700}.tab.active{background:var(--brand);color:white;border-color:var(--brand)}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:600}.table input{max-width:95px}.task{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);background:var(--panel2);border-radius:11px}.task input{accent-color:var(--brand);width:17px;height:17px}.task.done .task-name{text-decoration:line-through;color:var(--muted)}.task-name{flex:1}.task small{color:var(--muted)}.task-list{display:grid;gap:8px}.quote-total{font:700 30px "Space Grotesk"}.risk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.risk:last-child{border:0}.risk-icon{font-size:17px}.footer-note{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:11px 17px;border-radius:10px;z-index:30;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-menu{display:none}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;border-bottom:1px solid var(--line);padding-bottom:10px}.side-label,.sidebar-note{display:none}.navbtn{white-space:nowrap;width:auto;flex:none;padding:10px}.navbtn.active{box-shadow:inset 0 -3px var(--brand)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.topbar{padding:0 14px;height:62px}.shell{padding:18px 13px 45px;gap:15px}.analyzer,.two{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}.stats{gap:9px}.card{padding:15px}.stat-value{font-size:25px}.field-row{grid-template-columns:1fr}.top-actions .hide-mobile{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">BR</span> BriefReady <span class="pill">2.0</span></div>
+  <div class="top-actions"><span class="pill green">● Workspace ready</span><button class="btn secondary small" id="themeBtn" title="Toggle theme">☼ Theme</button></div>
+</header>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="side-label">Workspace</div>
+    <button class="navbtn active" data-page="dashboard"><span class="navicon">▦</span> Dashboard</button>
+    <button class="navbtn" data-page="analyzer"><span class="navicon">✦</span> Brief analyzer</button>
+    <button class="navbtn" data-page="quotation"><span class="navicon">₹</span> Quote builder</button>
+    <button class="navbtn" data-page="tasks"><span class="navicon">☑</span> Project tracker</button>
+    <button class="navbtn" data-page="client"><span class="navicon">↗</span> Client handoff</button>
+    <div class="sidebar-note"><strong style="color:var(--text)">Evidence-first workflow</strong><br>Local analysis identifies explicit details and likely gaps. Connect a secure AI backend for advanced language understanding.</div>
+  </aside>
+  <main class="main">
+    <section class="page active" id="page-dashboard">
+      <div class="page-head"><div><div class="eyebrow">Overview / workspace</div><h1>Project command centre</h1><p>Turn conversations into clear scope, sensible estimates and actionable next steps.</p></div><button class="btn" data-jump="analyzer">＋ Analyze a request</button></div>
+      <div class="grid stats">
+        <div class="card"><div class="stat-top"><span>Readiness score</span><span class="stat-icon">◉</span></div><div class="stat-value" id="statReady">0%</div><div class="stat-foot">Based on key scope details</div></div>
+        <div class="card"><div class="stat-top"><span>Requirements found</span><span class="stat-icon">✦</span></div><div class="stat-value" id="statReq">0</div><div class="stat-foot">Explicit details in the message</div></div>
+        <div class="card"><div class="stat-top"><span>Open questions</span><span class="stat-icon">?</span></div><div class="stat-value" id="statQuestions">0</div><div class="stat-foot">Items to confirm with client</div></div>
+        <div class="card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon">✓</span></div><div class="stat-value" id="statTasks">0/0</div><div class="stat-foot">Project execution progress</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h2 class="section-title">Readiness breakdown</h2><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="muted">Scope completeness</span><strong id="readyLabel">No analysis yet</strong></div><div class="progress"><span id="readyBar" style="width:0"></span></div><div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:19px"><div><div class="muted" style="font-size:12px">Confirmed</div><strong id="dashConfirmed">0</strong></div><div><div class="muted" style="font-size:12px">Missing / unclear</div><strong id="dashGaps">0</strong></div></div></div>
+        <div class="card"><h2 class="section-title">Recommended next steps</h2><div class="activity" id="recommendations"><div class="activity-item"><span class="dot"></span><div><strong>Start with a client message</strong><div class="muted">Analyze a request to identify scope and gaps.</div></div></div></div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h2 class="section-title">Recent workspace activity</h2><div id="activity" class="activity muted">Your activity will appear here as you use BriefReady.</div></div>
+    </section>
+
+    <section class="page" id="page-analyzer">
+      <div class="page-head"><div><div class="eyebrow">Intake intelligence</div><h1>Brief analyzer</h1><p>Extract what the client actually said, flag vague wording and identify missing decisions before you quote.</p></div><span class="pill green">Local-first analysis</span></div>
+      <div class="grid analyzer">
+        <div class="card">
+          <label class="field-label" for="clientMessage">Client message / email / chat</label>
+          <textarea id="clientMessage" class="field" placeholder="Paste the client's message here..."></textarea>
+          <div class="field-row" style="margin-top:13px"><div><label class="field-label" for="projectType">Project type</label><select class="field" id="projectType"><option>Website</option><option>Mobile app</option><option>E-commerce</option><option>Branding / design</option><option>Software / web app</option><option>Other</option></select></div><div><label class="field-label" for="currency">Currency</label><select class="field" id="currency"><option value="INR">INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></div></div>
+          <div class="actions"><button class="btn" id="analyzeBtn">✦ Analyze request</button><button class="btn secondary" id="sampleBtn">Load sample</button><button class="btn ghost" id="clearBtn">Clear</button></div>
+          <p class="hint">Privacy: this demo analyzes text in your browser and does not send it to a server. Avoid pasting sensitive personal information.</p>
+        </div>
+        <div class="card">
+          <div class="result-head"><h2 class="section-title" style="margin:0">Analysis results</h2><span class="pill" id="enginePill">Awaiting input</span></div>
+          <div id="analysisSummary" class="empty">Paste a client request and select <strong>Analyze request</strong> to build an evidence-backed brief.</div>
+          <div id="analysisTabs" class="tabs" hidden>
+            <button class="tab active" data-result="confirmed">Confirmed <span id="nConfirmed">0</span></button>
+            <button class="tab" data-result="unclear">Unclear <span id="nUnclear">0</span></button>
+            <button class="tab" data-result="missing">Missing <span id="nMissing">0</span></button>
+            <button class="tab" data-result="questions">Questions <span id="nQuestions">0</span></button>
+          </div>
+          <div id="analysisList" class="result-list"></div>
+        </div>
+      </div>
+      <div class="grid two" style="margin-top:16px">
+        <div class="card"><h2 class="section-title">Scope risk monitor</h2><div id="riskList" class="muted">Run an analysis to see potential project risks.</div></div>
+        <div class="card"><h2 class="section-title">Brief quality checklist</h2><div id="qualityList" class="muted">Your checklist will appear after analysis.</div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-quotation">
+      <div class="page-head"><div><div class="eyebrow">Commercial planning</div><h1>Smart quote builder</h1><p>Create a transparent estimate with line items, contingency and a project total. This is an editable planning estimate, not a binding offer.</p></div><button class="btn secondary" id="quoteExport">↓ Export quote</button></div>
+      <div class="grid two">
+        <div class="card"><h2 class="section-title">Estimate details</h2>
+          <div class="field-row"><div><label class="field-label" for="quoteClient">Client / company</label><input id="quoteClient" class="field" placeholder="Client name"></div><div><label class="field-label" for="quoteProject">Project title</label><input id="quoteProject" class="field" placeholder="Website redesign"></div></div>
+          <div style="margin-top:14px"><label class="field-label" for="quoteCurrency">Currency</label><select id="quoteCurrency" class="field"><option value="INR">INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></div>
+          <h3 style="font:600 15px 'Space Grotesk';margin:22px 0 10px">Line items</h3>
+          <div style="overflow:auto"><table class="table"><thead><tr><th>Work item</th><th>Qty</th><th>Rate</th><th>Total</th><th></th></tr></thead><tbody id="quoteRows"></tbody></table></div>
+          <button class="btn secondary small" id="addLine" style="margin-top:12px">＋ Add line item</button>
+        </div>
+        <div class="card"><h2 class="section-title">Quote summary</h2><div class="muted">Subtotal</div><div style="font:600 22px 'Space Grotesk';margin:4px 0 15px" id="quoteSubtotal">₹0</div>
+          <label class="field-label" for="contingency">Contingency (%)</label><input class="field" id="contingency" type="number" min="0" max="100" value="10">
+          <label class="field-label" for="tax" style="margin-top:13px">Tax (%) — optional</label><input class="field" id="tax" type="number" min="0" max="100" value="0">
+          <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:17px"><div class="muted">Estimated total</div><div class="quote-total" id="quoteTotal">₹0</div><span class="pill yellow" style="margin-top:8px">Draft estimate</span></div>
+          <div style="margin-top:18px"><label class="field-label" for="quoteNotes">Assumptions & exclusions</label><textarea id="quoteNotes" class="field" style="min-height:105px" placeholder="e.g. Hosting, domain and paid plugins are excluded..."></textarea></div>
+          <p class="hint">Confirm scope, payment milestones, delivery dates and applicable taxes with the client before issuing a final quote.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-tasks">
+      <div class="page-head"><div><div class="eyebrow">Delivery workspace</div><h1>Project tracker</h1><p>Convert the brief into a lightweight execution checklist and track delivery progress.</p></div><span class="pill" id="taskProgressPill">0% complete</span></div>
+      <div class="grid two">
+        <div class="card"><h2 class="section-title">Add a task</h2><div style="display:flex;gap:8px"><input class="field" id="newTask" placeholder="e.g. Confirm homepage wireframe"><button class="btn" id="addTask">Add</button></div><div class="field-row" style="margin-top:12px"><div><label class="field-label" for="taskPriority">Priority</label><select id="taskPriority" class="field"><option>Medium</option><option>High</option><option>Low</option></select></div><div><label class="field-label" for="taskDue">Due date</label><input id="taskDue" class="field" type="date"></div></div></div>
+        <div class="card"><h2 class="section-title">Delivery progress</h2><div style="display:flex;justify-content:space-between"><span class="muted">Tasks completed</span><strong id="taskCount">0 / 0</strong></div><div class="progress" style="margin:12px 0"><span id="taskBar" style="width:0"></span></div><div class="muted" id="taskMessage">Add tasks to start tracking delivery.</div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><div class="result-head"><h2 class="section-title" style="margin:0">Task board</h2><button class="btn ghost small" id="clearDone">Remove completed</button></div><div id="taskList" class="task-list"><div class="empty">No tasks yet. Add your first project task above.</div></div></div>
+    </section>
+
+    <section class="page" id="page-client">
+      <div class="page-head"><div><div class="eyebrow">Client communication</div><h1>Client handoff</h1><p>Prepare a clear summary of confirmed scope, open decisions and next steps for client approval.</p></div><button class="btn" id="copyHandoff">Copy handoff</button></div>
+      <div class="grid two">
+        <div class="card"><h2 class="section-title">Approval-ready brief</h2><div id="handoffPreview" class="muted">Analyze a client request first. Your handoff summary will appear here.</div><div class="actions"><button class="btn secondary" id="downloadHandoff">Download summary</button></div></div>
+        <div class="card"><h2 class="section-title">Client clarification email</h2><label class="field-label" for="emailTone">Tone</label><select id="emailTone" class="field"><option value="friendly">Friendly and professional</option><option value="formal">Formal</option><option value="concise">Short and direct</option></select><div id="emailPreview" style="white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:13px;min-height:220px" class="muted">Your client email draft will appear here after analysis.</div><div class="actions"><button class="btn secondary" id="copyEmail">Copy email draft</button></div></div>
+      </div>
+    </section>
+    <div class="footer-note">BriefReady 2.0 · Evidence-first project scoping · Demo runs locally in your browser</div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const SAMPLE="Hi, I need a website for my gym in Pune. Something modern and clean. Members should be able to book classes online. I'll send photos later. Need it live by next month, budget around ₹40,000. We have a logo but no brand colours yet.";
+const LABELS={platform:"Platform",pages:"Pages / screens",deadline:"Deadline",budget:"Budget",content:"Content ownership",branding:"Branding",domain:"Domain / hosting",revisions:"Revision policy",done:"Definition of done",scope:"Out of scope",features:"Core features"};
+const RULES=[
+ ["Platform",/\b(website|web ?app|mobile app|android|ios|landing page|software|e-?commerce)\b/i,"platform"],
+ ["Pages / screens",/\b(pages?:\s*[^.\n]+|\d+\s+pages?|home|about|contact|services|pricing|portfolio|faq)\b/i,"pages"],
+ ["Deadline",/\b(by|before|within)\s+(next\s+\w+|\d+\s+(days?|weeks?|months?)|\d{1,2}(st|nd|rd|th)?\s+[a-z]+\s*\d*|end of [a-z]+)|\basap\b|\blaunch\s+(date|by)\b/i,"deadline"],
+ ["Budget",/(₹|rs\.?\s?|inr\s?|\$|usd\s?|€|£)\s?[\d,]+(\.\d+)?\s?k?|\bbudget\b[^.\n]*/i,"budget"],
+ ["Content ownership",/\b(send|provide|share|supply|deliver)\b[^.\n]*\b(photos?|images?|content|text|logo|copy)\b|\b(content|photos?|images?)\b[^.\n]*\b(ready|provided)\b/i,"content"],
+ ["Branding",/\b(logo|brand colou?rs?|colour scheme|figma|brand guidelines?)\b/i,"branding"],
+ ["Domain / hosting",/\b(domain|hosting|hosted|server)\b/i,"domain"],
+ ["Revision policy",/\b(revisions?|rounds of changes|feedback rounds?)\b/i,"revisions"],
+ ["Definition of done",/\b(acceptance|sign[- ]?off|approved?|done when|success criteria)\b/i,"done"],
+ ["Out of scope",/\b(out of scope|not include|no need for|don't need|do not need)\b/i,"scope"]
+];
+const FEATURES=[["Online booking",/\b(book(ing|ings)?|appointments?|reservations?)\b/i],["User accounts",/\b(log ?in|sign ?up|registration|member account)\b/i],["Online payments",/\b(payments?|pay online|upi|checkout)\b/i],["Online store",/\b(e-?commerce|online store|cart|sell online)\b/i],["Photo gallery",/\bgallery\b/i],["Blog",/\bblog\b/i],["Admin panel",/\b(admin|dashboard|cms)\b/i],["Chat / WhatsApp",/\b(chat|whatsapp)\b/i],["Search",/\bsearch\b/i],["Notifications",/\b(notifications?|reminders?)\b/i]];
+const VAGUE=/\b(modern|simple|clean|nice|professional|user[- ]friendly|attractive|premium|minimal|fast|quickly|soon|later|affordable|high[- ]quality|easy to use)\b/gi;
+const GAPS=[
+ ["Pages / screens","Which pages or screens are required? Please share a list.",3,"A page list prevents scope misunderstandings."],
+ ["Core features","Which actions must users be able to complete?",3,"The main functionality is not fully specified."],
+ ["Deadline","What is the exact delivery date, and is it fixed?",3,"A relative deadline is difficult to plan against."],
+ ["Budget","What is the approved budget range?",3,"A budget range helps align scope and effort."],
+ ["Content ownership","Who will provide text, images and other content, and by when?",2,"Content delays can affect delivery."],
+ ["Definition of done","What must be completed for you to approve the project?",3,"Acceptance criteria reduce end-stage disputes."],
+ ["Branding","Do you have brand guidelines or reference websites?",2,"Visual expectations need concrete examples."],
+ ["Domain / hosting","Is the domain and hosting already arranged?",2,"Deployment responsibilities are not clear."],
+ ["Revision policy","How many revision rounds should be included?",2,"Revision limits should be agreed before work starts."],
+ ["Out of scope","Are there features or services that should be excluded?",1,"Explicit exclusions help control scope."]
+];
+let state={analysis:null,tab:"confirmed",tasks:[],activity:[],quoteItems:[{name:"Discovery & planning",qty:1,rate:3000},{name:"UI / UX design",qty:1,rate:7000},{name:"Development",qty:1,rate:18000}],currency:"INR"};
+function toast(msg){let t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function money(n,c=($("#quoteCurrency")?.value||$("#currency")?.value||"INR")){try{return new Intl.NumberFormat("en-IN",{style:"currency",currency:c,maximumFractionDigits:0}).format(Number(n)||0)}catch{return "₹"+Math.round(Number(n)||0)}}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function go(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"});if(page==="client")renderHandoff()}
+$$(".navbtn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+$$("[data-jump]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.jump)));
+function log(msg){state.activity.unshift({msg,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});state.activity=state.activity.slice(0,5);renderActivity()}
+function renderActivity(){let el=$("#activity");el.innerHTML=state.activity.length?state.activity.map(a=>`<div class="activity-item"><span class="dot"></span><div style="flex:1"><strong>${escapeHTML(a.msg)}</strong><div class="muted">${a.time}</div></div></div>`).join(""):"Your activity will appear here as you use BriefReady."}
+function analyze(text){
+ const confirmed=[],unclear=[],found=new Set(),matched=[];
+ RULES.forEach(([label,re,key])=>{let m=text.match(re);if(m){found.add(key);confirmed.push({label,quote:m[0],kind:"explicit"});matched.push(m[0])}});
+ FEATURES.forEach(([label,re])=>{let m=text.match(re);if(m){found.add("features");confirmed.push({label:"Feature: "+label,quote:m[0],kind:"explicit"});matched.push(m[0])}});
+ let seen=new Set(),m;VAGUE.lastIndex=0;while((m=VAGUE.exec(text))){let w=m[0].toLowerCase();if(!seen.has(w)){seen.add(w);unclear.push({label:"Vague wording: “"+m[0]+"”",quote:m[0],why:"This is subjective and needs a measurable example or definition.",question:`You mentioned “${m[0]}”. Could you share an example or describe what this means for the project?`})}}
+ const missing=GAPS.filter(g=>!found.has(g[0].toLowerCase().startsWith("pages")?"pages":g[0].toLowerCase().startsWith("core")?"features":g[0].toLowerCase().startsWith("deadline")?"deadline":g[0].toLowerCase().startsWith("budget")?"budget":g[0].toLowerCase().startsWith("content")?"content":g[0].toLowerCase().startsWith("definition")?"done":g[0].toLowerCase().startsWith("branding")?"branding":g[0].toLowerCase().startsWith("domain")?"domain":g[0].toLowerCase().startsWith("revision")?"revisions":"scope"))
+ .map(g=>({label:g[0],question:g[1],impact:g[2],why:g[3]}));
+ // Avoid saying a feature is missing when at least one feature was found; instead ask for the complete feature list.
+ const questions=[...unclear.map(x=>({label:x.question,impact:2,source:"Unclear wording"})),...missing.map(x=>({label:x.question,impact:x.impact,source:"Missing detail"}))].sort((a,b)=>b.impact-a.impact);
+ const keyCount=["platform","pages","features","deadline","budget","content","done"].filter(k=>found.has(k)).length;
+ const risks=[];
+ if(unclear.length)risks.push({level:"medium",title:"Subjective expectations",detail:`${unclear.length} vague phrase(s) need examples or measurable definitions.`});
+ if(missing.some(x=>x.impact===3))risks.push({level:"high",title:"Critical scope gaps",detail:"One or more high-impact decisions are still missing."});
+ if(!found.has("budget"))risks.push({level:"high",title:"Budget not confirmed",detail:"Do not assume a price before agreeing on budget and scope."});
+ if(!found.has("done"))risks.push({level:"medium",title:"Acceptance criteria missing",detail:"Agree what completion and client approval mean."});
+ return{confirmed,unclear,missing,questions,risks,found,score:Math.round(keyCount/7*100),source:"Browser rules engine"};
+}
+function renderAnalysisTab(){
+ const a=state.analysis;if(!a)return;let key=state.tab;let items=key==="confirmed"?a.confirmed:key==="unclear"?a.unclear:key==="missing"?a.missing:a.questions;
+ $$(".tab[data-result]").forEach(b=>b.classList.toggle("active",b.dataset.result===key));
+ const list=$("#analysisList");
+ if(!items.length){list.innerHTML='<div class="empty">Nothing to show in this category.</div>';return}
+ list.innerHTML=items.map(x=>`<div class="result-item"><div style="display:flex;justify-content:space-between;gap:10px"><strong>${escapeHTML(x.label)}</strong><span class="pill ${key==="confirmed"?"green":key==="unclear"?"yellow":key==="missing"?"red":""}">${key==="confirmed"?"Evidence found":key==="unclear"?"Clarify":key==="missing"?(x.impact===3?"High impact":x.impact===2?"Medium impact":"Low impact"):escapeHTML(x.source||"Question")}</span></div>${x.quote?`<small>Evidence: “${escapeHTML(x.quote)}”</small>`:""}${x.why?`<small>${escapeHTML(x.why)}</small>`:""}${x.question?`<small>Suggested question: ${escapeHTML(x.question)}</small>`:""}</div>`).join("");
+}
+function renderRiskQuality(){
+ let a=state.analysis;if(!a)return;
+ $("#riskList").innerHTML=a.risks.length?a.risks.map(r=>`<div class="risk"><span class="risk-icon">${r.level==="high"?"⚠":"ⓘ"}</span><div><strong>${escapeHTML(r.title)}</strong><div class="muted">${escapeHTML(r.detail)}</div></div><span class="pill ${r.level==="high"?"red":"yellow"}">${r.level}</span></div>`).join(""):'<span class="pill green">No major risks detected by basic checks</span>';
+ const checks=[["Project type identified",a.found.has("platform")],["Pages / screens specified",a.found.has("pages")],["Main feature identified",a.found.has("features")],["Deadline stated",a.found.has("deadline")],["Budget stated",a.found.has("budget")],["Content responsibility stated",a.found.has("content")],["Acceptance criteria stated",a.found.has("done")]];
+ $("#qualityList").innerHTML=checks.map(([s,ok])=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)"><span>${escapeHTML(s)}</span><strong style="color:${ok?"var(--green)":"var(--yellow)"}">${ok?"✓":"○"}</strong></div>`).join("");
+}
+function renderDashboard(){
+ let a=state.analysis,done=state.tasks.filter(t=>t.done).length,total=state.tasks.length;
+ $("#statReady").textContent=a?a.score+"%":"0%";$("#statReq").textContent=a?a.confirmed.length:"0";$("#statQuestions").textContent=a?a.questions.length:"0";$("#statTasks").textContent=done+"/"+total;
+ $("#readyBar").style.width=(a?a.score:0)+"%";$("#readyLabel").textContent=a?(a.score>=80?"Strong starting brief":a.score>=50?"Needs clarification":"Early-stage brief"):"No analysis yet";
+ $("#dashConfirmed").textContent=a?a.confirmed.length:0;$("#dashGaps").textContent=a?a.missing.length+a.unclear.length:0;
+ let rec=[];if(!a)rec.push("Analyze the client's original message.");else{if(a.questions.length)rec.push("Send the client the highest-impact clarification questions.");if(a.score<100)rec.push("Confirm missing scope details before final pricing.");rec.push("Prepare an estimate and agree on acceptance criteria.");}
+ if(!state.tasks.length)rec.push("Create delivery tasks once the scope is agreed.");
+ $("#recommendations").innerHTML=rec.map(x=>`<div class="activity-item"><span class="dot"></span><div>${escapeHTML(x)}</div></div>`).join("");
+}
+function doAnalyze(){
+ const text=$("#clientMessage").value.trim();if(text.length<20){toast("Paste a little more of the client's message first.");return}
+ state.analysis=analyze(text);state.tab="confirmed";
+ $("#analysisSummary").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div><div class="muted">Brief readiness</div><div style="font:700 34px 'Space Grotesk'">${state.analysis.score}%</div></div><div class="pill ${state.analysis.score>=70?"green":"yellow"}">${state.analysis.score>=70?"Good foundation":"Clarification needed"}</div></div><div class="progress" style="margin:12px 0"><span style="width:${state.analysis.score}%"></span></div><div class="muted" style="font-size:13px">${state.analysis.confirmed.length} explicit details · ${state.analysis.unclear.length} unclear phrases · ${state.analysis.missing.length} missing categories</div>`;
+ $("#analysisTabs").hidden=false;$("#nConfirmed").textContent=state.analysis.confirmed.length;$("#nUnclear").textContent=state.analysis.unclear.length;$("#nMissing").textContent=state.analysis.missing.length;$("#nQuestions").textContent=state.analysis.questions.length;$("#enginePill").textContent="Browser rules engine";
+ renderAnalysisTab();renderRiskQuality();renderDashboard();renderHandoff();log("Analyzed a client request");toast("Brief analysis complete.");
+}
+$("#analyzeBtn").addEventListener("click",doAnalyze);
+$("#sampleBtn").addEventListener("click",()=>{$("#clientMessage").value=SAMPLE;toast("Sample request loaded.")});
+$("#clearBtn").addEventListener("click",()=>{$("#clientMessage").value="";state.analysis=null;$("#analysisSummary").className="empty";$("#analysisSummary").textContent="Paste a client request and select Analyze request to build an evidence-backed brief.";$("#analysisTabs").hidden=true;$("#analysisList").innerHTML="";$("#riskList").textContent="Run an analysis to see potential project risks.";$("#qualityList").textContent="Your checklist will appear after analysis.";renderDashboard();renderHandoff()});
+$$(".tab[data-result]").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.result;renderAnalysisTab()}));
+function renderQuote(){
+ let cur=$("#quoteCurrency").value;$("#quoteRows").innerHTML=state.quoteItems.map((x,i)=>`<tr><td><input class="field" data-qname="${i}" value="${escapeHTML(x.name)}" aria-label="Item name"></td><td><input class="field" data-qqty="${i}" type="number" min="1" value="${x.qty}"></td><td><input class="field" data-qrate="${i}" type="number" min="0" value="${x.rate}"></td><td>${money(x.qty*x.rate,cur)}</td><td><button class="btn ghost small" data-qdel="${i}">×</button></td></tr>`).join("");
+ let sub=state.quoteItems.reduce((s,x)=>s+x.qty*x.rate,0),cont=Math.max(0,Math.min(100,Number($("#contingency").value)||0)),tax=Math.max(0,Math.min(100,Number($("#tax").value)||0)),base=sub*(1+cont/100),total=base*(1+tax/100);
+ $("#quoteSubtotal").textContent=money(sub,cur);$("#quoteTotal").textContent=money(total,cur);
+}
+$("#quoteRows").addEventListener("input",e=>{let i=Number(e.target.dataset.qname??e.target.dataset.qqty??e.target.dataset.qrate);if(!Number.isInteger(i)||!state.quoteItems[i])return;if(e.target.dataset.qname!==undefined)state.quoteItems[i].name=e.target.value;if(e.target.dataset.qqty!==undefined)state.quoteItems[i].qty=Math.max(1,Number(e.target.value)||1);if(e.target.dataset.qrate!==undefined)state.quoteItems[i].rate=Math.max(0,Number(e.target.value)||0);renderQuote()});
+$("#quoteRows").addEventListener("click",e=>{let i=e.target.dataset.qdel;if(i!==undefined){state.quoteItems.splice(Number(i),1);renderQuote()}});
+$("#addLine").addEventListener("click",()=>{state.quoteItems.push({name:"New work item",qty:1,rate:0});renderQuote()});
+["contingency","tax","quoteCurrency"].forEach(id=>$("#"+id).addEventListener("input",renderQuote));
+function quoteText(){let cur=$("#quoteCurrency").value,sub=state.quoteItems.reduce((s,x)=>s+x.qty*x.rate,0),cont=Number($("#contingency").value)||0,tax=Number($("#tax").value)||0,total=sub*(1+cont/100)*(1+tax/100);return `PROJECT ESTIMATE\nClient: ${$("#quoteClient").value||"Client"}\nProject: ${$("#quoteProject").value||"Project"}\n\n${state.quoteItems.map(x=>`${x.name} — ${x.qty} × ${money(x.rate,cur)} = ${money(x.qty*x.rate,cur)}`).join("\n")}\n\nSubtotal: ${money(sub,cur)}\nContingency (${cont}%): ${money(sub*cont/100,cur)}\nTax (${tax}%): ${money(sub*(1+cont/100)*tax/100,cur)}\nESTIMATED TOTAL: ${money(total,cur)}\n\nAssumptions / exclusions:\n${$("#quoteNotes").value||"To be agreed."}\n\nDraft estimate only. Final scope, taxes, payment terms and delivery schedule must be confirmed.`}
+$("#quoteExport").addEventListener("click",()=>download("BriefReady-quote.txt",quoteText()));
+function renderTasks(){let tasks=state.tasks,done=tasks.filter(t=>t.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0;$("#taskList").innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task ${t.done?"done":""}"><input type="checkbox" data-task="${i}" ${t.done?"checked":""} aria-label="Mark task complete"><span class="task-name">${escapeHTML(t.name)}</span><span class="pill ${t.priority==="High"?"red":t.priority==="Low"?"":"yellow"}">${t.priority}</span><small>${t.due?escapeHTML(t.due):"No due date"}</small><button class="btn ghost small" data-taskdel="${i}">×</button></div>`).join(""):'<div class="empty">No tasks yet. Add your first project task above.</div>';$("#taskProgressPill").textContent=pct+"% complete";$("#taskCount").textContent=done+" / "+tasks.length;$("#taskBar").style.width=pct+"%";$("#taskMessage").textContent=tasks.length?(pct===100?"All tasks completed. Great work!":`${tasks.length-done} task(s) remaining.`):"Add tasks to start tracking delivery.";$("#statTasks").textContent=done+"/"+tasks.length}
+$("#addTask").addEventListener("click",()=>{let name=$("#newTask").value.trim();if(!name){toast("Enter a task name.");return}state.tasks.push({name,priority:$("#taskPriority").value,due:$("#taskDue").value,done:false});$("#newTask").value="";renderTasks();renderDashboard();log("Added a project task")});
+$("#newTask").addEventListener("keydown",e=>{if(e.key==="Enter")$("#addTask").click()});
+$("#taskList").addEventListener("change",e=>{if(e.target.dataset.task!==undefined){state.tasks[Number(e.target.dataset.task)].done=e.target.checked;renderTasks();renderDashboard()}});
+$("#taskList").addEventListener("click",e=>{if(e.target.dataset.taskdel!==undefined){state.tasks.splice(Number(e.target.dataset.taskdel),1);renderTasks();renderDashboard()}});
+$("#clearDone").addEventListener("click",()=>{state.tasks=state.tasks.filter(t=>!t.done);renderTasks();renderDashboard()});
+function handoffText(){let a=state.analysis;if(!a)return "No brief analyzed yet.";let src=$("#clientMessage").value;return `BRIEFREADY — CLIENT SCOPE SUMMARY\nProject type: ${$("#projectType").value}\n\nCONFIRMED FROM CLIENT MESSAGE\n${a.confirmed.length?a.confirmed.map(x=>`• ${x.label} (evidence: "${x.quote}")`).join("\n"):"• No explicit requirements detected."}\n\nNEEDS CLARIFICATION\n${a.unclear.length?a.unclear.map(x=>`• ${x.label}: ${x.question}`).join("\n"):"• No vague phrases detected by the basic checker."}\n\nMISSING DETAILS\n${a.missing.length?a.missing.map(x=>`• ${x.label}: ${x.question}`).join("\n"):"• No missing categories detected by the basic checker."}\n\nREADINESS SCORE: ${a.score}%\n\nThis is a draft scope summary generated by a local rules-based checker. Please review it with the client before treating it as agreed scope.`}
+function emailText(){let a=state.analysis;if(!a)return "Analyze a client message first.";let qs=a.questions.slice(0,7).map((q,i)=>`${i+1}. ${q.label}`).join("\n");let tone=$("#emailTone").value;let intro=tone==="formal"?"Thank you for sharing the project details. To prepare an accurate scope and estimate, could you please clarify the following points?":tone==="concise"?"Thanks for the details. Please confirm these points so I can finalize the scope:":"Thanks for sharing the project details! Before I put together the final scope and estimate, could you help me clarify a few points?";let close=tone==="formal"?"Once these points are confirmed, I can share the proposed scope, timeline and estimate.":"Once we confirm these, I can put together a clear scope, timeline and estimate.\n\nThanks!";return `Subject: A few questions about your project\n\nHi,\n\n${intro}\n\n${qs||"No additional questions were detected by the basic checker."}\n\n${close}`}
+function renderHandoff(){let a=state.analysis;$("#handoffPreview").textContent=handoffText();$("#emailPreview").textContent=emailText()}
+$("#emailTone").addEventListener("change",renderHandoff);
+async function copy(text){try{await navigator.clipboard.writeText(text);toast("Copied to clipboard.")}catch{let ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Copied.")}}
+$("#copyHandoff").addEventListener("click",()=>copy(handoffText()));
+$("#downloadHandoff").addEventListener("click",()=>download("BriefReady-client-handoff.txt",handoffText()));
+$("#copyEmail").addEventListener("click",()=>copy(emailText()));
+function download(name,text){let blob=new Blob([text],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);toast("File prepared for download.")}
+$("#themeBtn").addEventListener("click",()=>{document.documentElement.classList.toggle("light");$("#themeBtn").textContent=document.documentElement.classList.contains("light")?"☾ Theme":"☼ Theme"});
+renderQuote();renderTasks();renderDashboard();renderHandoff();
+</script>
+</body>
+</html>
